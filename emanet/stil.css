@@ -1,0 +1,23 @@
+@font-face{font-family:A;font-weight:500;src:url(latin-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:A;font-weight:500;src:url(latin-ext-500.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:A;font-weight:800;src:url(latin-800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:A;font-weight:800;src:url(latin-ext-800.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+*{box-sizing:border-box}
+body{margin:0;background:#FBFDFC;color:#16204A;font:500 20px/1.45 A,system-ui,sans-serif;font-variant-numeric:lining-nums}
+.bant{height:132px;background:url(cini.svg) 50% 0/132px;border-bottom:3px solid #1F3F9E}
+main{max-width:600px;margin:0 auto;padding:26px 22px 60px}
+h1{font-weight:800;font-size:38px;line-height:1.08;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:800;font-size:23px;margin:34px 0 8px}
+p{margin:0 0 14px}.az{color:#4B5673}a{color:#1F3F9E;font-weight:800}
+label.ust{display:block;font-weight:800;margin:20px 0 7px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:inherit;background:#FBFDFC;border:2px solid #1F3F9E;border-radius:10px;padding:12px 14px;min-height:56px}
+textarea{min-height:116px;resize:vertical}
+:focus-visible{outline:3px solid #CF3620;outline-offset:2px}
+.onay{display:flex;gap:14px;margin:24px 0 6px;font-size:18px}.onay input{width:28px;height:28px;flex:none;accent-color:#1F3F9E;margin:0}
+.dugme{display:block;width:100%;font:800 22px/1.2 A,system-ui,sans-serif;text-align:center;text-decoration:none;color:#fff;background:#CF3620;border:0;border-radius:10px;padding:17px;margin-top:18px;cursor:pointer}
+.dugme.mavi{background:none;color:#1F3F9E;box-shadow:inset 0 0 0 2px #1F3F9E}.dugme:disabled{opacity:.5}
+.hata{color:#CF3620;font-weight:800;margin:14px 0 0}.hata:empty{display:none}
+.verilen{border-top:2px solid #CBD6DC;padding:14px 0}.verilen b{font-weight:800}.okundu{color:#1E7B5C;font-weight:800}
+.kod{font-weight:800;font-size:44px;letter-spacing:.12em;color:#1F3F9E}
+footer{margin-top:44px;font-size:18px}footer a{margin-right:20px;display:inline-block;padding:6px 0}
+[hidden]{display:none!important}

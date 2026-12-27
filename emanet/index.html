@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emanet</title>
+<meta name="description" content="Umreye ya da hacca giden yakınının defterine duanı ve selamını yaz.">
+<meta property="og:title" content="Duanı defterime yaz"><meta property="og:description" content="Umreye ya da hacca giden yakınının defterine duanı ve selamını yaz. Uygulama kurman gerekmez."><meta property="og:image" content="https://ysrozcn.github.io/emanet/paylasim.png">
+<link rel="icon" href="cini.svg"><link rel="stylesheet" href="stil.css"></head>
+<body><div class="bant"></div><main>
+<noscript><p>Bu sayfa için tarayıcında JavaScript açık olmalı.</p></noscript>
+
+<section id="tanit" hidden>
+  <h1>Salavatın ve duan bir yolcuyla gitsin</h1>
+  <p>Emanet, salavat çeken ve hatim okuyanları o günlerde umreye ya da hacca gidenlerle buluşturur. Yolcu duanı defterinden okur, okuduğunu bildirince haberin olur.</p>
+  <h2>Salavat çek</h2><p>Her dokunuş bir tane çeker ve çinini boyar. Otuz üç salavat bir çiniyi tamamlar.</p>
+  <h2>Emanet et</h2><p>Salavatını, hatmini ve duanı tanıdığın bir yolcuya koduyla ver ya da uygulama sana bir yolcu bulsun. Kim olduğunu, ne zaman gidip döneceğini görürsün.</p>
+  <h2>Yolcuysan</h2><p>Uygulamada tarihini yaz, sana verilen kodu ailene gönder. Yazdıkları defterinde toplanır ve internet olmadan da açılır. Zamanı gelince uygulama sana hatırlatır.</p>
+  <h2>Her gün bir ayet, bir dua</h2><p>Günün ayeti ve duası mealiyle uygulamada, istersen ana ekranındaki widget’ta.</p>
+  <h2>Neye kefil değiliz</h2><p>Emanet yalnızca kişileri eşleştirir. Yolculuk bilgisi ve “okudum” bildirimi kullanıcıların kendi beyanıdır, doğruluğunu denetlemeyiz. Kimseye para gönderme.</p>
+  <h2>Soru, öneri, şikâyet</h2><p>Bize <a href="https://github.com/ysrozcn/ysrozcn.github.io/issues">buradan</a> yaz. Bu adres herkese açıktır, kişisel bilgini yazma.</p>
+</section>
+
+<section id="form" hidden>
+  <h1 id="baslik"></h1><p class="az" id="nerede"></p>
+  <form id="f">
+    <label class="ust" for="words">Duan</label><textarea id="words" maxlength="300" placeholder="Annemin ameliyatı için dua eder misin?"></textarea>
+    <label class="ust" for="who">Kimin için</label><input type="text" id="who" maxlength="40" placeholder="Rahmetli dedem Hasan">
+    <label class="ust" for="salavat">Çektiğin salavat</label><input type="number" id="salavat" inputmode="numeric" min="0" max="100000" placeholder="Varsa sayısını yaz">
+    <label class="ust" for="sender">Adın</label><input type="text" id="sender" minlength="2" maxlength="24" required autocomplete="given-name" placeholder="Yolcu bu adı görecek">
+    <label class="onay"><input type="checkbox" id="riza" required><span>Adımın ve duamın, yalnızca bu yolcuya gösterilmek üzere saklanmasına açık rıza veriyorum.</span></label>
+    <label class="onay"><input type="checkbox" required><span>Emanet’in yalnızca kişileri eşleştirdiğini, bilgilerin kullanıcıların beyanı olduğunu biliyorum ve kullanım koşullarını kabul ediyorum.</span></label>
+    <a href="gizlilik.html">Aydınlatma metnini oku</a><br><a href="kosullar.html">Kullanım koşullarını oku</a>
+    <p class="hata" id="hata" role="alert"></p>
+    <button class="dugme" id="gonder">Emanet et</button>
+  </form>
+</section>
+
+<section id="mesaj" hidden><h1 id="mbas"></h1><p id="mmetin"></p><p class="kod" id="mkod"></p></section>
+<section id="verdiklerin" hidden><h2>Verdiğin emanetler</h2><p class="az">Bu sayfayı aynı telefonda yeniden açınca okunup okunmadığını görürsün.</p><div id="liste"></div><button class="dugme mavi" id="sil">Bu sayfadan verdiklerimi sil</button><p class="hata" id="silhata" role="alert"></p></section>
+<a class="dugme mavi" id="ac" hidden>Uygulamada aç</a>
+<footer><a href="gizlilik.html">Aydınlatma metni</a><a href="kosullar.html">Kullanım koşulları</a></footer>
+</main>
+<script>
+// The same project as apps/emanet/src/config.ts.
+const SERVER = { url: 'https://vsdlpvglcpuimbjgsemb.supabase.co', key: 'sb_publishable_tik_i3XSGOp9dD4mWEGBBA_wzjeNmB-' };
+const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search), code = (q.get('k') || q.get('h') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+const SAID = { words: 'Bağlantı, telefon, IBAN, para isteği ya da kaba söz gönderilemez. Metni düzelt.', closed: 'Bu yolcu artık emanet almıyor.', full: 'Bu yolcunun defteri doldu.', limit: 'Bugünlük sınıra ulaştın. Yarın devam edebilirsin.' };
+const MONTH = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const day = (d) => `${+d.slice(8, 10)} ${MONTH[+d.slice(5, 7) - 1]}`;
+// The key is this browser's only identity; the server keeps just its hash.
+const key = () => { let k = localStorage.getItem('emanet'); if (!k) localStorage.setItem('emanet', (k = [...crypto.getRandomValues(new Uint8Array(24))].map((x) => x.toString(16).padStart(2, '0')).join(''))); return k; };
+async function call(name, args) {
+  const r = await fetch(`${SERVER.url}/rest/v1/rpc/${name}`, { method: 'POST', headers: { apikey: SERVER.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args), signal: AbortSignal.timeout?.(15000) }); // iOS 15 has no timeout
+  const text = await r.text(), body = text ? JSON.parse(text) : null;
+  if (!r.ok) throw new Error(body.message);
+  return body;
+}
+const show = (id) => { for (const x of ['tanit', 'form', 'mesaj']) $(x).hidden = x !== id; };
+const say = (head, text, big = '') => { show('mesaj'); $('mbas').textContent = head; $('mmetin').textContent = text; $('mkod').textContent = big; };
+async function list() {
+  if (!localStorage.getItem('emanet')) return;
+  const rows = await call('sent', { p_key: key() });
+  $('verdiklerin').hidden = !rows.length;
+  $('liste').replaceChildren(...rows.map((x) => {
+    const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('div');
+    d.className = 'verilen'; b.textContent = x.to || 'Yolcu aranıyor';
+    s.textContent = x.read_at ? `${day(new Date(x.read_at).toLocaleDateString('sv'))} günü okuduğunu bildirdi` : x.to ? `${day(x.leaves)} gidiş, ${day(x.returns)} dönüş. Daha okunmadı` : 'Yolcu bekliyor';
+    if (x.read_at) s.className = 'okundu';
+    d.append(b, document.createElement('br'), [x.who && `${x.who} için.`, x.words, x.salavat && `${x.salavat.toLocaleString('tr')} salavat.`].filter(Boolean).join(' '), s);
+    return d;
+  }));
+}
+async function start() {
+  if (!code) return show('tanit');
+  $('ac').hidden = false; $('ac').href = `emanet://${q.get('h') ? 'h' : 'y'}/${code}`;
+  if (q.get('h')) return say('Hatme davetlisin', 'Cüzünü almak için Emanet uygulamasını aç, Hatim bölümüne bu kodu yaz.', code);
+  if (!SERVER.url) return say('Defter daha açılmadı', 'Bu sayfa yakında çalışacak.');
+  try {
+    const t = await call('trip_find', { p_code: code });
+    if (!t) say('Bu kodla bir yolcu yok', 'Yolcu defterini kapatmış ya da kod yanlış yazılmış olabilir. Kodu yolcudan yeniden iste.');
+    else {
+      $('baslik').textContent = `${t.name} ${t.kind === 'hac' ? 'hacca' : 'umreye'} gidiyor`;
+      $('nerede').textContent = `${day(t.leaves)} gidiş, ${day(t.returns)} dönüş. Duanı buraya yaz, orada defterinden okusun.`;
+      show('form');
+    }
+  } catch { say('Bağlantı kurulamadı', 'İnternetini kontrol edip sayfayı yenile.'); }
+  list().catch(() => {}); // what was given before is extra, the form stays without it
+}
+$('f').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const v = (id) => $(id).value.trim() || null, n = Number($('salavat').value) || 0;
+  if ((v('sender') ?? '').length < 2) return void ($('hata').textContent = 'Adını en az iki harfle yaz.');
+  $('hata').textContent = '';
+  $('gonder').disabled = true;
+  try {
+    // The form can't be sent without both ticks; the server keeps this as proof and refuses to write without it.
+    await call('agree', { p_key: key(), p_version: 1 });
+    // With nothing written it is still a greeting.
+    await call('emanet_send', { p_key: key(), p_trip: null, p_code: code, p_sender: v('sender'), p_salavat: n, p_hatim: null, p_who: v('who'), p_niyet: v('words') ? null : 'selam', p_words: v('words') });
+    say('Emanetin deftere yazıldı', 'Allah kabul etsin. Okunduğunda bu sayfada görürsün.');
+    scrollTo(0, 0);
+    list().catch(() => {});
+  } catch (e) { $('hata').textContent = SAID[e.message] || (/constraint/.test(e.message) ? 'Yazdıkların kaydedilemedi. Kontrol edip yeniden dene.' : 'Gönderilemedi. İnternetini kontrol edip yeniden dene.'); }
+  $('gonder').disabled = false;
+};
+// Consent is taken back where it was given: this browser has no app and no settings.
+$('sil').onclick = async () => {
+  if (!confirm('Bu sayfadan verdiğin bütün emanetler silinsin mi? Geri alınamaz.')) return;
+  $('silhata').textContent = '';
+  try { await call('forget', { p_key: key() }); localStorage.removeItem('emanet'); location.reload(); }
+  catch { $('silhata').textContent = 'Silinemedi. İnternetini kontrol edip yeniden dene.'; }
+};
+start();
+</script>
+</body></html>
