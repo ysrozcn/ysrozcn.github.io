@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Twodunit: a second phone is needed</title>
+<meta name="description" content="Somebody has opened a case and needs your phone. Biri bir dava açtı, senin telefonun lazım.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ECEDE6">
+<meta property="og:title" content="Twodunit: a second phone is needed / ikinci telefon lazım"><meta property="og:description" content="A detective game for two people on two phones. İki kişinin iki telefonla oynadığı dedektif oyunu."><meta property="og:image" content="https://ysrozcn.github.io/twodunit/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>try{document.documentElement.lang=/^tr/i.test(localStorage.getItem("lang")||navigator.language)?"tr":"en"}catch(e){}</script>
+<link rel="icon" href="../icon.png"><link rel="preload" href="../dela.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../two.css">
+<script type="module" src="../olcum.js"></script></head>
+<body>
+<header><a class="name" href="../"><img src="../icon.png" alt="">Twodunit</a><button id="lang" type="button"><span lang="en" aria-label="Türkçe’ye geç">Türkçe</span><span lang="tr" aria-label="Switch to English">English</span></button></header>
+<main class="join">
+  <h1><span lang="en">You’re the second phone.</span><span lang="tr">İkinci telefon sensin.</span></h1>
+  <p class="has" lang="en">Somebody has opened a case in Twodunit and can’t close it alone. This is your code:</p><p class="has" lang="tr">Biri Twodunit’te bir dava açtı, tek başına çözemez. Kodun bu:</p>
+  <p class="none" lang="en">There’s no code in this link. Ask your partner for the six characters on their screen.</p><p class="none" lang="tr">Bu bağlantıda kod yok. Partnerine ekranındaki altı karakteri sor.</p>
+  <div id="code" role="img"></div>
+  <p class="go"><a class="button" data-store="invite" href="https://apps.apple.com/app/apple-store/id6851255316"><span lang="en">Get it on the App Store</span><span lang="tr">App Store’dan indir</span></a><a class="has" id="open" href="twodunit://join/"><span lang="en">I have the game, open the case</span><span lang="tr">Oyun bende var, davayı aç</span></a></p>
+  <ol class="has">
+    <li><span lang="en">Install Twodunit on your iPhone. You don’t pay anything to join.</span><span lang="tr">Twodunit’i iPhone’una kur. Katılmak için ödeme yapmazsın.</span></li>
+    <li><span lang="en">Come back here and open the case, or tap “I have a code” in the game.</span><span lang="tr">Buraya dönüp davayı aç ya da oyunda “Kodum var”a dokun.</span></li>
+    <li><span lang="en">If you’re not in the same room, call each other.</span><span lang="tr">Aynı odada değilseniz birbirinizi arayın.</span></li>
+  </ol>
+  <button class="plain" id="ask-again" type="button" hidden><span lang="en">Measurement choice</span><span lang="tr">Ölçüm tercihi</span></button>
+</main>
+<aside id="ask" hidden aria-labelledby="ask-title"><p id="ask-title"><span lang="en">May we count this visit with Google and Meta, to see which ads work? The game itself measures nothing.</span><span lang="tr">Hangi reklamın işe yaradığını görmek için bu ziyareti Google ve Meta ile sayabilir miyiz? Oyunun kendisi hiçbir şey ölçmez.</span> <a href="/twodunit/privacy.html"><span lang="en">Privacy</span><span lang="tr">Gizlilik</span></a></p><button class="button" id="ask-no" type="button"><span lang="en">No</span><span lang="tr">Hayır</span></button><button class="button" id="ask-yes" type="button"><span lang="en">Yes</span><span lang="tr">Evet</span></button></aside>
+</body></html>
