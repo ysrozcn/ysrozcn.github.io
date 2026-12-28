@@ -3,20 +3,73 @@
 <title>Emanet</title>
 <meta name="description" content="Umreye ya da hacca giden yakınının defterine duanı ve selamını yaz.">
 <meta property="og:title" content="Duanı defterime yaz"><meta property="og:description" content="Umreye ya da hacca giden yakınının defterine duanı ve selamını yaz. Uygulama kurman gerekmez."><meta property="og:image" content="https://ysrozcn.github.io/emanet/paylasim.png">
-<link rel="icon" href="cini.svg"><link rel="stylesheet" href="stil.css"></head>
-<body><div class="bant"></div><main>
-<noscript><p>Bu sayfa için tarayıcında JavaScript açık olmalı.</p></noscript>
+<link rel="icon" href="cini.svg"><link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="tanit.css"></head>
+<body>
+<div id="tanit" hidden>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header><a class="ad" href="#bas">Emanet</a><a href="#dene">Salavat çek</a><a href="#destek">Soru, öneri</a></header>
 
-<section id="tanit" hidden>
-  <h1>Salavatın ve duan bir yolcuyla gitsin</h1>
-  <p>Emanet, salavat çeken ve hatim okuyanları o günlerde umreye ya da hacca gidenlerle buluşturur. Yolcu duanı defterinden okur, okuduğunu bildirince haberin olur.</p>
-  <h2>Salavat çek</h2><p>Her dokunuş bir tane çeker ve çinini boyar. Otuz üç salavat bir çiniyi tamamlar.</p>
-  <h2>Emanet et</h2><p>Salavatını, hatmini ve duanı tanıdığın bir yolcuya koduyla ver ya da uygulama sana bir yolcu bulsun. Kim olduğunu, ne zaman gidip döneceğini görürsün.</p>
-  <h2>Yolcuysan</h2><p>Uygulamada tarihini yaz, sana verilen kodu ailene gönder. Yazdıkları defterinde toplanır ve internet olmadan da açılır. Zamanı gelince uygulama sana hatırlatır.</p>
-  <h2>Her gün bir ayet, bir dua</h2><p>Günün ayeti ve duası mealiyle uygulamada, istersen ana ekranındaki widget’ta.</p>
-  <h2>Neye kefil değiliz</h2><p>Emanet yalnızca kişileri eşleştirir. Yolculuk bilgisi ve “okudum” bildirimi kullanıcıların kendi beyanıdır, doğruluğunu denetlemeyiz. Kimseye para gönderme.</p>
-  <h2>Soru, öneri, şikâyet</h2><p>Bize <a href="https://github.com/ysrozcn/ysrozcn.github.io/issues">buradan</a> yaz. Bu adres herkese açıktır, kişisel bilgini yazma.</p>
+<section class="act" id="bas" data-act style="--long:150vh"><div class="pin">
+  <div class="say bas" data-at="0 1"><h1>Salavatın ve duan bir yolcuyla gitsin</h1><p>Emanet, salavat çeken ve hatim okuyanları o günlerde umreye ya da hacca gidenlerle buluşturur. Yakında App Store’da.</p><a class="dugme" href="#dene">Burada bir çini boya</a></div>
+</div></section>
+
+<section class="act" id="cek" data-act style="--long:420vh"><div class="pin">
+  <div class="say" data-at="0 0.68"><div class="adet" id="kac" aria-hidden="true">0</div><h2>Her dokunuş bir salavat</h2><p>Ekranın her yerine dokunabilirsin. Her salavat bir tane çeker ve çininin bir parçasını boyar.</p></div>
+  <div class="say" data-at="0.68 1"><h2>Otuz üçte çini tamamlanır</h2><p class="ar" lang="ar">اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ</p><p>Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed.</p></div>
+</div></section>
+
+<section class="act" id="duvar" data-act style="--long:240vh"><div class="pin">
+  <div class="say levha" data-at="0 1"><h2>Çinilerin duvarında birikir</h2><p>Bugün bir çini, yarın bir daha. Ne kadar çektiğini bir rakamdan değil, duvarından görürsün.</p></div>
+</div></section>
+
+<section class="act" id="emanet" data-act style="--long:420vh"><div class="pin">
+  <div class="say" data-at="0 0.5"><h2>Duanı bir yolcuya emanet et</h2><p>Tanıdığın biri gidiyorsa kodunu yaz. Kimseyi tanımıyorsan uygulama sana defterinde yer olan bir yolcu bulsun. Kim olduğunu, ne zaman gidip döneceğini görürsün.</p></div>
+  <div class="say" data-at="0.5 1"><h2>Yolcuysan defterin dolar</h2><p>Kodunu ailene ve gruplarına gönder. Uygulama kurmadan duasını yazarlar, sen orada internet olmadan da okursun. Kaç kişinin emanetini alacağını sen seçersin, zamanı gelince uygulama hatırlatır.</p></div>
+</div></section>
+
+<section class="act" id="ulasti" data-act style="--long:260vh"><div class="pin">
+  <div class="say" data-at="0 1"><h2>“Emanetin yerine ulaştı”</h2><p>Yolcu duanı okuduğunu bildirince telefonuna bu haber gelir. Eşleştiğin yolcu dönünceye kadar bildirmezse emanetin başka bir yolcuya geçer.</p></div>
+</div></section>
+
+<section class="act" id="hatim" data-act style="--long:340vh"><div class="pin">
+  <div class="say" data-at="0 1"><h2>Birlikte hatim</h2><p>Bir hatim başlat, kodu ailene gönder. Herkes bir cüz alır, okunan her cüz bir çiniyi boyar. Otuz cüz, otuz çini.</p></div>
+</div></section>
+
+<section class="act" id="ayet" data-act style="--long:240vh"><div class="pin">
+  <div class="say orta" data-at="0 1"><p class="ar" lang="ar">وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ</p><p>Ve ileride rabbın sana ata edecek öyle ata edecek ki rızaya ereceksin.</p><p class="az2">Duhâ suresi, 5. ayet. Meal: Elmalılı Muhammed Hamdi Yazır</p></div>
+  <div class="say" data-at="0 1"><h2>Her gün bir ayet, bir dua</h2><p>Arapçası ve mealiyle uygulamada, istersen ana ekranındaki widget’ta.</p></div>
+</div></section>
+
+<section class="act" id="dene" data-act>
+  <button id="tane" type="button"><span>Bir salavat çek</span></button>
+  <div class="yan">
+    <div><h2>Şimdi sen çek</h2><div class="sayac" aria-live="polite"><b id="sayi">0</b><span>/ 33</span></div></div>
+    <div class="okunus"><p class="ar" lang="ar">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ</p><p>Allâhümme salli alâ Muhammed. <span class="tus">Ekrana tıkla ya da boşluk tuşuna bas.</span></p></div>
+    <div class="secenek" id="taslar" role="group" aria-label="Tesbihin taşı"></div>
+    <div id="tamam" hidden>
+      <div id="secim"><h3>Çinin tamamlandı</h3><p>Allah kabul etsin. Uygulamada bunu bir yolcuya emanet edersin. Nasıl olduğunu gör: bir dua seç.</p><div class="secenek" id="dualar" role="group" aria-label="Dua"></div><button class="dugme" id="ver" type="button">Örnek emaneti ver</button></div>
+      <div id="ornek" hidden><h3>Bu bir örnekti</h3><p>Hiçbir yere bir şey gönderilmedi. Uygulamada duan yolcunun defterine yazılır, okuduğunu bildirince haberin olur.</p><button class="dugme" id="yeni" type="button">Yeni çiniye başla</button></div>
+    </div>
+  </div>
+  <div class="alt"><button class="sade" id="ses" type="button">Tane sesi</button><button class="sade" id="bastan" type="button">Baştan başla</button></div>
 </section>
+
+<section class="kagit" id="destek"><div class="ic">
+  <h2>Bilmen gerekenler</h2>
+  <dl>
+  <div><dt>Salavat için aracı gerekmez</dt><dd>“Bana salavat getirin. Çünkü nerede olursanız olun, salavatınız bana ulaşır.” (Ebû Dâvûd, Menâsik, 96-97) Yolcu salavatını taşımaz; selamını söyler ve duanı orada okur.</dd></div>
+  <div><dt>Neye kefil değiliz</dt><dd>Emanet yalnızca kişileri eşleştirir. Yolculuk bilgisi ve “okudum” bildirimi kullanıcıların kendi beyanıdır, doğruluğunu denetlemeyiz. Kimseye para gönderme.</dd></div>
+  <div><dt>Hatim ve salavat parayla olmaz</dt><dd>Bu uygulamada salavat, hatim ve dua için kimseye ücret ödenmez ve kimseden ücret istenmez. Para isteyen olursa kaydını şikâyet et.</dd></div>
+  <div><dt>Hesap yok, ücret yok</dt><dd>Salavat, hatim ve dua her zaman ücretsiz. Hesap açman gerekmez, konumun istenmez. İstersen uygulamaya destek olabilirsin, her destekte tesbihine sıradaki taş açılır.</dd></div>
+  <div><dt>Hüküm vermez</dt><dd>Hatim ve okunanların sevabını bağışlama konusunda âlimlerin farklı görüşleri var. Tereddüdün varsa Diyanet’in Alo 190 fetva hattına sor.</dd></div>
+  <div><dt>Ayetler ve mealler</dt><dd>Kur’an metni Tanzil’den (tanzil.net) değiştirilmeden alındı. Mealler Elmalılı Muhammed Hamdi Yazır’ın 1935-1938 yıllarındaki özgün metnidir.</dd></div>
+  <div><dt>Soru, öneri, şikâyet</dt><dd>Bize <a href="https://github.com/ysrozcn/ysrozcn.github.io/issues">buradan</a> yaz. Bu adres herkese açıktır, kişisel bilgini yazma.</dd></div>
+  </dl>
+  <footer><a href="gizlilik.html">Aydınlatma metni</a><a href="kosullar.html">Kullanım koşulları</a></footer>
+</div></section>
+</div>
+<div class="bant"></div><main>
+<noscript><p>Bu sayfa için tarayıcında JavaScript açık olmalı.</p></noscript>
 
 <section id="form" hidden>
   <h1 id="baslik"></h1><p class="az" id="nerede"></p>
@@ -69,7 +122,12 @@ async function list() {
   }));
 }
 async function start() {
-  if (!code) return show('tanit');
+  if (!code) {
+    // Only the page without a code has the 3D scene; a traveller's family gets the light form.
+    document.documentElement.classList.add('vitrin');
+    show('tanit');
+    return void import('./sahne.js').catch(() => {});
+  }
   $('ac').hidden = false; $('ac').href = `emanet://${q.get('h') ? 'h' : 'y'}/${code}`;
   if (q.get('h')) return say('Hatme davetlisin', 'Cüzünü almak için Emanet uygulamasını aç, Hatim bölümüne bu kodu yaz.', code);
   if (!SERVER.url) return say('Defter daha açılmadı', 'Bu sayfa yakında çalışacak.');

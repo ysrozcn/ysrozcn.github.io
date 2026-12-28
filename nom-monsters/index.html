@@ -1,13 +1,70 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nom Monsters – Support</title><link rel="stylesheet" href="/style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nom Monsters: a pixel puzzle that fights back</title>
+<meta name="description" content="A pixel puzzle for iPhone where the picture fights back. Scroll through a real level, then play two of them on the page.">
+<meta name="theme-color" content="#2A1F4A">
+<meta property="og:title" content="Nom Monsters"><meta property="og:description" content="A pixel puzzle where the picture fights back. Play a level on the page."><meta property="og:image" content="https://ysrozcn.github.io/nom-monsters/share.jpg">
+<link rel="icon" href="icon.png"><link rel="preload" href="rubik.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="nom.css">
+<script type="module" src="sahne.js"></script></head>
 <body>
-<h1>Nom Monsters – Support</h1>
-<p class="muted">Pixel puzzle game for iPhone</p>
-<h2>How to play</h2>
-<p>Tap a column to send its front Nom to a slot. Each Nom eats pixels of its own colour from the bottom of the monster. Every few moves the monster throws a rock into your rightmost empty slot; eat its gold teeth to stun it. Clear the whole picture to win. Fewer rocks taken means more stars.</p>
-<h2>Questions or problems?</h2>
-<p>Open an issue at <a href="https://github.com/yasirozcn/yasirozcn.github.io/issues">github.com/yasirozcn/yasirozcn.github.io/issues</a>. Please include your iPhone model, iOS version and the level number.</p>
-<h2>Privacy</h2>
-<p>See the <a href="privacy.html">Privacy Policy</a>.</p>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header><a class="name" href="#hero"><img src="icon.png" alt="">Nom Monsters</a><a href="#play">Play a level</a><a href="#support">Support</a><a class="hide" href="privacy.html">Privacy</a></header>
+<main>
+
+<section class="act" id="hero" data-act style="--long:150vh">
+  <div class="back" aria-hidden="true"><div class="word">N<span>o</span>m</div></div>
+  <div class="pin">
+    <h1><span>Nom </span>Monsters</h1>
+    <div class="under"><p>A pixel puzzle where the picture fights back.<span class="soon">Coming to the App Store for iPhone</span></p><a class="button" href="#play">Play a level here</a></div>
+  </div>
+</section>
+
+<section class="act" id="layers" data-act style="--long:330vh"><div class="pin">
+  <div class="say" data-at="0 0.42"><h2>This is Plamp. All of it has to go.</h2><p>Every monster is a picture made of pixels. This one has <span data-total>161</span> of them in <span data-colours>6</span> colours, and you win when none are left.</p></div>
+  <div class="say" data-at="0.42 1"><h2>One Nom, one colour.</h2><p>Your eaters are called Noms. A Nom only touches its own colour, and the number on its badge says how many pixels it can take.</p></div>
+</div></section>
+
+<section class="act" id="feed" data-act style="--long:300vh"><div class="pin">
+  <div class="say" data-at="0 1"><h2>They eat from the bottom up.</h2><p>Tap a Nom and it hops into a slot. It can reach a pixel only when nothing is left below it. When it’s full it leaves, and the slot is free again.</p><div class="count"><b id="left">161</b> pixels left</div></div>
+</div></section>
+
+<section class="act" id="rock" data-act style="--long:420vh"><div class="pin">
+  <div class="say" data-at="0 0.56"><h2>Then the picture throws a rock.</h2><p>It lands in your rightmost empty slot and blocks it for a few moves. The slot turns red one move before, so you always know what’s coming.</p></div>
+  <div class="say" data-at="0.56 1"><h2>No room, no rock.</h2><p>With fewer than two empty slots, it has nowhere to aim. A crowded rack is risky, and sometimes it’s the best move you have.</p></div>
+</div></section>
+
+<section class="act" id="teeth" data-act style="--long:330vh"><div class="pin">
+  <div class="say" data-at="0 1"><h2>Go for the gold teeth.</h2><p>They’re its weak spot. Eat them all and the monster is stunned: the rocks in your slots shatter, and it never throws again.</p></div>
+</div></section>
+
+<section class="act" id="clear" data-act style="--long:380vh"><div class="pin">
+  <div class="say" data-at="0 1"><h2>There’s no luck in it.</h2><p>A level brings the same Noms in the same order every time. If you lose, you can plan a better line. Take fewer rocks and you earn more stars.</p></div>
+</div></section>
+
+<section class="act" id="kinds" data-act style="--long:700vh"><div class="pin">
+  <div class="say" data-at="0 0.76"><h2 id="kind">Brizz</h2><p id="kindtext">Nine kinds of monster, from blobs to dragons. New kinds turn up as the levels go on.</p></div>
+  <div class="say wide" data-at="0.88 1"><h2>Every level is a new monster.</h2><p>They grow from 11 to 17 pixels across, and each one you beat stays in your Monster Book.</p></div>
+</div></section>
+
+<section id="play" data-act>
+  <div class="top"><h2>Your turn.</h2><span id="status" role="status"></span></div>
+  <div id="pads"></div>
+  <div class="side"><b><span id="level"></span>, <span id="foe"></span></b><span id="rocks"></span></div>
+  <button id="again">Start over</button>
+  <div id="card" role="alertdialog" aria-labelledby="cardhead" hidden><h3 id="cardhead"></h3><p id="cardtext"></p><button class="button" id="next"></button></div>
+</section>
+</main>
+
+<section class="sheet" id="support"><div class="in">
+  <h2>Good to know</h2>
+  <dl>
+    <div><dt>What it costs</dt><dd>The game is free and shows ads. There’s no account to make.</dd></div>
+    <div><dt>Can every level be won?</dt><dd>Each level is built by playing it through first, so there’s always a way. We’ve checked the first 200 one by one.</dd></div>
+    <div><dt>How stars work</dt><dd>Each level has a target number of rocks. Stay at or under it for three stars, take one or two more for two stars. Your Monster Book lets you replay any level.</dd></div>
+    <div><dt>What gets harder</dt><dd>Rocks start at level 4. From level 7 you have four columns of Noms, and from level 21 four slots instead of five.</dd></div>
+    <div><dt>If you can’t tell colours apart</dt><dd>Every Nom colour has its own headpiece: horns, cat ears, a sprout, a crown and six more.</dd></div>
+    <div><dt>Question or problem?</dt><dd>Write to us <a href="https://github.com/ysrozcn/ysrozcn.github.io/issues">on GitHub</a>. Your iPhone model, iOS version and the level number help. The page is public, so leave out personal details.</dd></div>
+  </dl>
+  <footer><span>Nom Monsters by Ahmet Yasir Ozcan</span><a href="privacy.html">Privacy Policy</a><a href="/">Other games</a></footer>
+</div></section>
 </body></html>
